@@ -1,0 +1,49 @@
+@baseUrl = http://localhost:8080
+@pigId = 1
+
+### List pigs (paginated)
+GET {{baseUrl}}/api/pigs?page=0&size=5&sort=name%2Casc
+Accept: application/json
+
+### Filter pigs by breed
+GET {{baseUrl}}/api/pigs?breed=Landrace
+Accept: application/json
+
+### Page size cap
+GET {{baseUrl}}/api/pigs?size=999
+Accept: application/json
+
+### Get pig by ID
+GET {{baseUrl}}/api/pigs/{{pigId}}
+Accept: application/json
+
+### Create pig (valid)
+POST {{baseUrl}}/api/pigs
+Content-Type: application/json
+
+{
+  "tagNumber": "PIG-W11-MANUAL-001",
+  "name": "Manual Test Pig",
+  "breed": "Landrace",
+  "weightKg": 45.5
+}
+
+### Create pig (validation failure: name is blank)
+POST {{baseUrl}}/api/pigs
+Content-Type: application/json
+
+{
+  "tagNumber": "PIG-W11-INVALID",
+  "name": " ",
+  "breed": "Landrace",
+  "weightKg": 45.5
+}
+
+### Not-found response
+GET {{baseUrl}}/api/pigs/999999999
+Accept: application/json
+
+### CORS preflight request
+OPTIONS {{baseUrl}}/api/pigs
+Origin: http://localhost:3000
+Access-Control-Request-Method: POST
